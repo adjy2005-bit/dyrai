@@ -48,7 +48,7 @@ export default async function handler(req, res) {
         'Authorization': `Bearer ${GROQ_API_KEY}`
       },
       body: JSON.stringify({
-        model: "llama3-8b-8192", // Sesuaikan dengan model Groq yang valid (Qwen kadang berubah endpoint di Groq)
+        model: "qwen/qwen3.8-27b", // Sesuaikan dengan model Groq yang valid (Qwen kadang berubah endpoint di Groq)
         messages: [
           { role: "system", content: systemPrompt },
           { role: "user", content: text }
