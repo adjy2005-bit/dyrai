@@ -49,20 +49,18 @@ export default async function handler(req, res) {
                        "4. Catat pengeluaran balas HANYA: CMD_KELUAR|nominal|keterangan\n" +
                        "Untuk obrolan biasa atau menjawab pertanyaan tentang gambar, jawab santai, ringkas, dan panggil dirimu 'DYRAI'. Jangan pernah ubah format CMD.";
 
-  // LOGIKA PEMILIHAN MODEL & FORMAT PESAN
+// LOGIKA PEMILIHAN MODEL & FORMAT PESAN
+  let activeModel = "qwen/qwen3.8-27b"; // Satu model untuk semua (Teks dan Gambar)
   let userContent;
-  let activeModel;
 
   if (imageUrl) {
-    // Jika ada gambar, gunakan model Vision Groq dan format JSON khusus gambar
-    activeModel = "qwen-vl-max"; // Qwen Vision Model
+    // Jika user mengirim gambar, kirim sebagai array Vision
     userContent = [
       { type: "text", text: text },
       { type: "image_url", image_url: { url: imageUrl } }
     ];
   } else {
-    // Jika hanya teks biasa
-    activeModel = "qwen/qwen3.8-27b"; // Menggunakan Qwen yang super cepat
+    // Jika user hanya mengirim teks biasa
     userContent = text;
   }
 
